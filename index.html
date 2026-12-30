@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#f6f7fb" />
   <title>PulseSpend — Cashflow, Budgets & Bills Tracker</title>
   <link rel="manifest" href="./manifest.json" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -772,6 +774,12 @@
         renderBills();
         renderAnalytics();
       };
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
 
       const openTxModal = (tx = null) => {
         document.getElementById('tx-modal-title').textContent = tx ? 'Edit Entry' : 'New Entry';
